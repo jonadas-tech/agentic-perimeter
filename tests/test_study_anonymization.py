@@ -99,3 +99,31 @@ def test_small_private_batches_suppress_sector_table_instead_of_failing() -> Non
     assert study["overall"]["count"] == 2
     assert study["by_sector"] == {}
     assert study["anonymization"]["suppressed_sector_records"] == 2
+
+
+def test_published_study_datasets_contain_no_named_brands_or_domains() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    study = json.loads((root / "datasets" / "study_2027_anonymized.json").read_text(encoding="utf-8"))
+    top100 = json.loads((root / "datasets" / "top100_brands.json").read_text(encoding="utf-8"))
+    cohort_domains = {item["domain"].lower() for item in top100["brands"]}
+
+    forbidden_keys = {"domain", "brand", "target", "aliases", "verified_sibling_domains"}
+    for rec in study["anonymized_records"]:
+        assert forbidden_keys.isdisjoint(rec.keys()), rec.keys()
+
+    serialized = json.dumps(study).lower()
+    leaked = [d for d in cohort_domains if d in serialized]
+    assert leaked == [], f"Target domains leaked into anonymized study: {leaked}"
+
+
+def test_server_json_description_fits_mcp_registry_limit() -> None:
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    server = json.loads((root / "server.json").read_text(encoding="utf-8"))
+    desc = server["description"]
+    assert 10 <= len(desc) <= 100, f"server.json description length {len(desc)} exceeds 100-char registry cap"

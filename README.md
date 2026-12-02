@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.github.jonadas-tech/agentic-perimeter -->
 
-**See what AI agents and developers find when they look for your company's MCP servers on the public internet, and which of those things you don't control.**
+Passive external scanner that checks an organisation's public MCP footprint: registry and package provenance (Official MCP Registry, npm, PyPI), third-party hosted proxies, DNSSEC/DNS-AID records and RFC 9728 OAuth metadata.
 
 [![CI](https://github.com/jonadas-tech/agentic-perimeter/actions/workflows/ci.yml/badge.svg)](https://github.com/jonadas-tech/agentic-perimeter/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/agentic-perimeter.svg)](https://pypi.org/project/agentic-perimeter/)
@@ -147,6 +147,7 @@ The terms used in reports, in one line each:
 - **RFC 9728 (OAuth Protected Resource Metadata):** a small file at `/.well-known/oauth-protected-resource` that tells clients which authorization server may issue tokens for an endpoint.
 - **DNSSEC:** cryptographic signing of DNS answers, so clients can tell a forged answer from a real one.
 - **DNS-AID:** an early IETF Internet-Draft for publishing agent endpoints in DNS; reported for readiness only.
+- **DANE (`TLSA` on port 443):** reported strictly as an informational DNS-AID profile check (0 points in the control-posture score); mainstream HTTPS clients and browsers do not validate DANE `TLSA` records on port 443.
 - **RPZ (Response Policy Zone):** a standard format for DNS blocklists; `--rpz` exports confirmed lookalikes for protective DNS resolvers.
 - **SARIF:** the standard format GitHub Code Scanning reads.
 - **Two-axis score:** *First-Party Control Posture* (grade A to F, what your own teams control; N/A when you have no MCP footprint) and *External Threat Pressure* (None to Critical, what third parties have done around your name). They are kept separate so popular platforms are not penalized for attracting community wrappers, and companies with no footprint do not receive an unearned A.
@@ -233,7 +234,9 @@ The recorder only targets neutral sources (this tool's own PyPI and registry ent
 
 ## Responsible Disclosure & Neutrality
 
-All published study datasets strip target domain/brand identifiers and sensitive live misconfiguration URLs, assign record IDs in random order, and merge sectors with fewer than 5 brands; see [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Classifications describe verifiable provenance properties and never assert malicious intent by commercial aggregators or community maintainers. See [SECURITY.md](https://github.com/jonadas-tech/agentic-perimeter/blob/main/SECURITY.md) for full passive-only guarantees and disclosure policy.
+`agentic-perimeter` is an independent open-source project built on personal time from public data only. Published studies report aggregate figures and anonymized records only and never publish per-brand `A–F` grades for named companies (per-domain grades are generated locally only when a user audits a domain they choose).
+
+All published study datasets strip target domain/brand identifiers and sensitive live misconfiguration URLs, assign record IDs in random order, and merge sectors with fewer than 5 brands; see [docs/LIMITATIONS.md](docs/LIMITATIONS.md). Classifications describe verifiable provenance properties and never assert malicious intent by commercial aggregators or community maintainers. See [SECURITY.md](https://github.com/jonadas-tech/agentic-perimeter/blob/main/SECURITY.md) for full passive-only guarantees and disclosure policy, and [CONTRIBUTING.md](CONTRIBUTING.md) for contributor and conflict-of-interest guidelines.
 
 ## License
 

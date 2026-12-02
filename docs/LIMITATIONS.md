@@ -18,6 +18,7 @@ If a result is wrong for something you own or maintain, please [report a false p
 - **Single snapshot.** The study reflects one scan (21 November 2026, `v0.1.0`) and one package census (23 November 2026). The ecosystem changes weekly.
 - **Static package checks are signature-based.** The census looks for invisible Unicode Tag characters and known prompt-injection phrasings in package files. It cannot detect novel phrasing, obfuscated payloads, or tool descriptions that a remote server serves at runtime (including hosted proxies, which are never called). "Zero prompt injection found" is a statement about those signatures only.
 - **Archives over 5 MB are skipped** (10 of 642 packages in the census, mostly bundled native binaries).
+- **DANE (`TLSA` on port 443) is informational only.** `TLSA` records are checked solely as part of the DNS-AID wire-level profile and contribute zero points to the First-Party Control Posture score. Mainstream HTTPS clients and browsers do not validate DANE `TLSA` records on port 443.
 
 ## Study design
 
@@ -29,4 +30,5 @@ If a result is wrong for something you own or maintain, please [report a false p
 
 - **The brand list is public** (`datasets/top100_brands.json`), so anonymity protects who authored a per-brand verdict, not whether someone can re-run the scan.
 - **Record IDs are assigned in random order** and sectors with fewer than 5 brands are merged (`study.MIN_CELL_SIZE`). Sector means of the control-posture score are suppressed when fewer than 5 brands in that sector are graded.
+- **No named per-brand grades in published studies.** Per-domain `A–F` posture grades are generated locally only when a user explicitly audits a domain. Published study datasets and reports never attach `A–F` grades or live findings to named companies.
 - **Homogeneous cells still leak.** When every member of a sector shares a value (for example, a sector where no brand has an official registry entry), the published rate reveals that value for each member. Sector tables should be read as aggregates and not repeated as statements about named companies.
