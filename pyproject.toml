@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "agentic-perimeter"
 version = "0.3.1"
-description = "Passive external attack surface scanner for MCP supply-chain provenance, agent discovery, and DNS-AID/OAuth perimeter hygiene."
+description = "Passive external scanner that checks an organisation's public MCP footprint: registry and package provenance (Official MCP Registry, npm, PyPI), third-party hosted proxies, DNSSEC/DNS-AID records and RFC 9728 OAuth metadata."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
